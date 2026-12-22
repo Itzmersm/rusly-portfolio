@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rusly Muhseen — Marketing Specialist | Creative Designer | Content Creator | Artist</title>
+  <meta name="description" content="Personal portfolio of Rusly Muhseen (@itz_me_rsm) — Marketing Specialist at Unikey Global, Creative Designer, Content Creator, and Portrait Pencil Sketch Artist managing 203.6K+ followers &amp; subscribers and 1.32M+ TikTok likes." />
+
+  <!-- Google Fonts: Inter, Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0a0d14',
+            midnight: '#0f172a',
+            cyanGlow: '#38bdf8',
+            warmGold: '#f59e0b',
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Base dark theme & custom scrollbar */
+    body {
+      background-color: #0a0d14;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0d14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+
+    /* Glassmorphism cards */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.38);
+      box-shadow: 0 12px 40px -12px rgba(56, 189, 248, 0.18);
+    }
+
+    .glass-card-gold:hover {
+      border-color: rgba(245, 158, 11, 0.42);
+      box-shadow: 0 12px 40px -12px rgba(245, 158, 11, 0.18);
+    }
+
+    /* Subtle grid background */
+    .bg-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* Gradient text utilities */
+    .text-gradient {
+      background: linear-gradient(135deg, #38bdf8 0%, #60a5fa 45%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .text-gradient-cyan {
+      background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Toast notification */
+    #toast {
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Filter tab active states */
+    .filter-tab.active,
+    .cert-tab.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(245, 158, 11, 0.14));
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.18);
+    }
+
+    /* Card hide transition */
+    .page-card.hidden-card,
+    .cert-card.hidden-card {
+      display: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-sky-400/30 selection:text-sky-200 relative">
+
+  <!-- Ambient Background Gradients -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="bg-grid absolute inset-0 opacity-70"></div>
+    <div class="absolute -top-40 -left-40 w-96 h-96 md:w-[36rem] md:h-[36rem] bg-sky-500/15 rounded-full blur-[120px] animate-pulse-slow"></div>
+    <div class="absolute top-1/3 -right-32 w-80 h-80 md:w-[30rem] md:h-[30rem] bg-blue-600/15 rounded-full blur-[120px] animate-pulse-slow" style="animation-delay: 1.5s;"></div>
+    <div class="absolute bottom-1/4 left-1/4 w-72 h-72 md:w-[28rem] md:h-[28rem] bg-amber-500/10 rounded-full blur-[120px] animate-pulse-slow" style="animation-delay: 3s;"></div>
+  </div>
+
+  <!-- 1. STICKY NAVIGATION BAR -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-2 group">
+          <span class="font-display font-bold text-2xl tracking-tight text-white group-hover:text-sky-300 transition-colors">
+            Rusly<span class="text-gradient">.</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="#about" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">About</a>
+          <a href="#pages" class="px-3 py-2 rounded-lg text-sm font-medium text-sky-300 hover:text-white hover:bg-sky-400/10 transition-all">Pages &amp; Channels</a>
+          <a href="#experience" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">Experience</a>
+          <a href="#skills" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">Skills</a>
+          <a href="#education" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">Education</a>
+          <a href="#certifications" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">Certifications</a>
+          <a href="#contact" class="ml-3 px-4 py-2 rounded-xl text-sm font-semibold text-obsidian bg-gradient-to-r from-sky-400 to-amber-400 hover:from-sky-300 hover:to-amber-300 shadow-lg shadow-sky-500/20 transition-all hover:scale-[1.03]">
+            Contact
+          </a>
+        </nav>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-white hover:bg-white/10 transition-colors">
+          <i data-lucide="menu" id="menu-icon-open" class="w-5 h-5"></i>
+          <i data-lucide="x" id="menu-icon-close" class="w-5 h-5 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="md:hidden hidden bg-midnight/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-5 shadow-2xl">
+      <div class="flex flex-col space-y-1">
+        <a href="#about" class="mobile-link px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-sky-300 font-medium transition-colors">About</a>
+        <a href="#pages" class="mobile-link px-4 py-3 rounded-xl text-sky-300 hover:bg-sky-400/10 font-medium transition-colors">Pages &amp; Channels</a>
+        <a href="#experience" class="mobile-link px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-sky-300 font-medium transition-colors">Experience</a>
+        <a href="#skills" class="mobile-link px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-sky-300 font-medium transition-colors">Skills</a>
+        <a href="#education" class="mobile-link px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-sky-300 font-medium transition-colors">Education</a>
+        <a href="#certifications" class="mobile-link px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-sky-300 font-medium transition-colors">Certifications</a>
+        <a href="#contact" class="mobile-link mt-2 px-4 py-3 rounded-xl text-center font-semibold text-obsidian bg-gradient-to-r from-sky-400 to-amber-400">Contact Me</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section id="hero" class="relative pt-28 pb-16 md:pt-36 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-8 text-center lg:text-left">
+          <!-- Location & Status Badge -->
+          <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-medium mb-6 backdrop-blur-md">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400"></span>
+            </span>
+            <span>Medagama, Bibile, Sri Lanka</span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-4">
+            Rusly <span class="text-gradient">Muhseen</span>
+          </h1>
+
+          <!-- Role Subtitle -->
+          <h2 class="font-display text-lg sm:text-xl md:text-2xl font-semibold text-slate-200 mb-6 leading-snug">
+            Marketing Specialist <span class="text-sky-400">|</span> Creative Designer <span class="text-sky-400">|</span> Content Creator <span class="text-amber-400">|</span> Artist (Portrait Pencil Sketch)
+          </h2>
+
+          <!-- Short Bio -->
+          <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+            Versatile <span class="text-white font-semibold">Marketing Specialist at Unikey Global</span>, creative designer, and <span class="text-amber-300 font-semibold">portrait pencil sketch artist</span> managing an active network of <span class="text-white font-semibold">203.6K+ followers &amp; subscribers</span> and <span class="text-amber-400 font-semibold">1.32M+ TikTok likes</span> across Facebook, TikTok, YouTube, and Instagram.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-7">
+            <a href="#pages" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-obsidian bg-gradient-to-r from-sky-400 via-sky-300 to-amber-400 hover:from-sky-300 hover:to-amber-300 shadow-lg shadow-sky-500/25 transition-all hover:-translate-y-0.5">
+              <i data-lucide="layout-grid" class="w-4 h-4"></i>
+              Explore My Pages
+            </a>
+            <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-white bg-white/5 border border-white/15 hover:bg-white/10 hover:border-amber-400/50 transition-all hover:-translate-y-0.5">
+              <i data-lucide="send" class="w-4 h-4 text-amber-400"></i>
+              Contact Me
+            </a>
+          </div>
+
+          <!-- Quick Social Icon / Link Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+            <a href="https://www.instagram.com/itz_me_rsm?lqvp=MW1weXU3bnVtcmludw==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-pink-500/50 hover:bg-pink-500/10 text-xs sm:text-sm font-medium text-slate-200 hover:text-white transition-all">
+              <i data-lucide="instagram" class="w-4 h-4 text-pink-400"></i>
+              @itz_me_rsm
+            </a>
+            <a href="#" data-linkedin-link target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-sky-400/50 hover:bg-sky-500/10 text-xs sm:text-sm font-medium text-slate-200 hover:text-white transition-all">
+              <i data-lucide="linkedin" class="w-4 h-4 text-sky-400"></i>
+              in/rusly-muhseen
+            </a>
+            <a href="tel:+94775707245" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-emerald-400/50 hover:bg-emerald-500/10 text-xs sm:text-sm font-medium text-slate-200 hover:text-white transition-all">
+              <i data-lucide="phone" class="w-4 h-4 text-emerald-400"></i>
+              +94 77 570 7245
+            </a>
+            <a href="mailto:Muhzeenrs@gmail.com" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-amber-400/50 hover:bg-amber-500/10 text-xs sm:text-sm font-medium text-slate-200 hover:text-white transition-all">
+              <i data-lucide="mail" class="w-4 h-4 text-amber-400"></i>
+              Muhzeenrs@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Card (Portrait Image) -->
+        <div class="lg:col-span-4 flex justify-center">
+          <div class="relative w-72 sm:w-80 md:w-80 lg:w-full max-w-[340px] animate-float group">
+            <!-- Outer Cyan & Gold Glowing Halo -->
+            <div class="absolute -inset-1 rounded-[28px] bg-gradient-to-br from-sky-400 via-blue-500 to-amber-400 opacity-35 blur-xl group-hover:opacity-55 transition-opacity duration-500"></div>
+
+            <!-- Glassmorphism Gradient Border Card -->
+            <div class="relative rounded-3xl p-[1.5px] bg-gradient-to-br from-sky-400/80 via-white/15 to-amber-400/80 shadow-2xl shadow-sky-500/20">
+              <div class="relative rounded-[22px] bg-midnight/90 backdrop-blur-xl p-2.5 overflow-hidden">
+                <!-- Portrait Image Container -->
+                <div class="relative aspect-[4/5] w-full rounded-[16px] overflow-hidden bg-slate-900/90 border border-white/10">
+                  <img
+                    src="Gemini_Generated_Image.jpeg"
+                    alt="Rusly Muhseen — Marketing Specialist, Creative Designer &amp; Portrait Pencil Sketch Artist"
+                    class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+                    onerror="this.onerror=null;this.src='https://placehold.co/600x750/0f172a/38bdf8?text=RM';"
+                  />
+                  <!-- Subtle Bottom Gradient Overlay -->
+                  <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-obsidian/95 via-obsidian/55 to-transparent pointer-events-none"></div>
+
+                  <!-- Floating Identity & Location Overlay -->
+                  <div class="absolute inset-x-3 bottom-3 flex flex-col items-center text-center">
+                    <p class="font-display text-lg font-bold text-white tracking-tight drop-shadow">RSM Digital Dynamics</p>
+                    <p class="text-xs text-slate-300 mb-2">Creator &amp; Sketch Artist</p>
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-obsidian/75 backdrop-blur-md border border-amber-400/35 text-amber-300 text-[11px] font-medium shadow-md">
+                      <i data-lucide="map-pin" class="w-3 h-3"></i>
+                      Medagama, Bibile
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Hero Stat Counters -->
+      <div id="stats" class="mt-14 md:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <!-- Stat 1 -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 text-center">
+          <div class="w-10 h-10 mx-auto mb-3 rounded-xl bg-sky-400/10 border border-sky-400/25 flex items-center justify-center text-sky-400">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <div class="font-display text-3xl sm:text-4xl font-bold text-white mb-1">
+            <span class="counter" data-target="203.6" data-decimals="1">0</span>K+
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 font-medium">Total Followers &amp; Subscribers</p>
+          <p class="text-[11px] text-sky-300/80 mt-0.5">185.6K+ excluding Dark Cine</p>
+        </div>
+
+        <!-- Stat 2 -->
+        <div class="glass-card glass-card-gold rounded-2xl p-5 sm:p-6 text-center">
+          <div class="w-10 h-10 mx-auto mb-3 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-amber-400">
+            <i data-lucide="heart" class="w-5 h-5"></i>
+          </div>
+          <div class="font-display text-3xl sm:text-4xl font-bold text-white mb-1">
+            <span class="counter" data-target="1.32" data-decimals="2">0</span>M+
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 font-medium">TikTok Likes</p>
+          <p class="text-[11px] text-amber-300/80 mt-0.5">42,959 TikTok Followers</p>
+        </div>
+
+        <!-- Stat 3 -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 text-center">
+          <div class="w-10 h-10 mx-auto mb-3 rounded-xl bg-sky-400/10 border border-sky-400/25 flex items-center justify-center text-sky-400">
+            <i data-lucide="layout-grid" class="w-5 h-5"></i>
+          </div>
+          <div class="font-display text-3xl sm:text-4xl font-bold text-white mb-1">
+            <span class="counter" data-target="10" data-decimals="0">0</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 font-medium">Active Pages &amp; Channels</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">FB, TikTok, YouTube &amp; IG</p>
+        </div>
+
+        <!-- Stat 4 -->
+        <div class="glass-card glass-card-gold rounded-2xl p-5 sm:p-6 text-center">
+          <div class="w-10 h-10 mx-auto mb-3 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-amber-400">
+            <i data-lucide="palette" class="w-5 h-5"></i>
+          </div>
+          <div class="font-display text-3xl sm:text-4xl font-bold text-white mb-1">
+            <span class="counter" data-target="100" data-decimals="0">0</span>+
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 font-medium">Brand Designs &amp; Projects</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Graphics &amp; Pencil Portraits</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT ME SECTION -->
+    <section id="about" class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-20 md:mb-28 reveal">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-4">
+            <span class="inline-block text-xs font-semibold uppercase tracking-widest text-sky-400 mb-2">About Me</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">
+              Creative Vision Meets <span class="text-gradient-cyan">Data-Driven Growth</span>
+            </h2>
+            <p class="text-slate-400 text-sm flex items-start gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+              <span>No 77, Kotabowa, Nannapurawa, Medagama, Bibile, Sri Lanka</span>
+            </p>
+          </div>
+          <div class="lg:col-span-8">
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
+              A versatile, results-oriented <span class="text-white font-semibold">Marketing Specialist at Unikey Global</span>, <span class="text-white font-semibold">Creative Designer</span>, <span class="text-white font-semibold">Content Creator</span>, and <span class="text-amber-300 font-semibold">Portrait Pencil Sketch Artist</span> creating detailed, realistic hand-drawn portraits. Proven expertise in graphic design, Meta advertising, AI workflow automation, and leading regional sales teams, while pursuing a Bachelor of Information Technology (BIT).
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+                <div class="text-sky-400 font-display font-bold text-base mb-1">203.6K+ Active Reach</div>
+                <p class="text-xs text-slate-400">10 Sinhala pages &amp; channels across FB, TikTok, YouTube &amp; Instagram.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+                <div class="text-amber-400 font-display font-bold text-base mb-1">Portrait Sketch Art</div>
+                <p class="text-xs text-slate-400">Detailed, realistic hand-drawn pencil portraits &amp; custom visual art.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+                <div class="text-emerald-400 font-display font-bold text-base mb-1">AI &amp; Ad Automation</div>
+                <p class="text-xs text-slate-400">Automated DM/comment workflows &amp; AI phone voice assistants.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MY PAGES & CHANNELS (SOCIAL MEDIA NETWORK) -->
+    <section id="pages" class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-20 md:mb-28 reveal">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block text-xs font-semibold uppercase tracking-widest text-sky-400 mb-2">Social Media Network</span>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
+          My Pages &amp; <span class="text-gradient">Channels</span>
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base">
+          An ecosystem of 10 high-engagement content brands across Facebook, TikTok, YouTube, and Instagram covering cinema, world facts, storytelling, nature, and personal art.
+        </p>
+      </div>
+
+      <!-- Network Summary Banner -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 mb-8 border border-sky-400/25 bg-gradient-to-r from-sky-500/10 via-midnight/70 to-amber-500/10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 divide-y sm:divide-y-0 lg:divide-x divide-white/10 text-center">
+          <div class="pt-1 sm:pt-0">
+            <p class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">Total Followers / Subs</p>
+            <p class="font-display text-2xl sm:text-3xl font-bold text-white">203.6K+</p>
+          </div>
+          <div class="pt-4 sm:pt-0">
+            <p class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">Without Dark Cine</p>
+            <p class="font-display text-2xl sm:text-3xl font-bold text-sky-300">185.6K+</p>
+          </div>
+          <div class="pt-4 lg:pt-0">
+            <p class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">TikTok Likes</p>
+            <p class="font-display text-2xl sm:text-3xl font-bold text-amber-400">1.32M+</p>
+          </div>
+          <div class="pt-4 lg:pt-0">
+            <p class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">TikTok Followers</p>
+            <p class="font-display text-2xl sm:text-3xl font-bold text-white">42,959</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls Row: Category Filter Tabs + 18+ Toggle Switch -->
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 mb-8">
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2" id="page-filters">
+          <button class="filter-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-white/5 text-slate-300 hover:text-white transition-all" data-filter="all">
+            All (<span id="all-pages-count">10</span>)
+          </button>
+          <button class="filter-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-white/5 text-slate-300 hover:text-white transition-all" data-filter="facts">
+            Facts &amp; Knowledge
+          </button>
+          <button class="filter-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-white/5 text-slate-300 hover:text-white transition-all" data-filter="cinema">
+            Cinema &amp; Reviews
+          </button>
+          <button class="filter-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-white/5 text-slate-300 hover:text-white transition-all" data-filter="storytelling">
+            Storytelling
+          </button>
+          <button class="filter-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-white/5 text-slate-300 hover:text-white transition-all" data-filter="nature">
+            Nature
+          </button>
+          <button class="filter-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-white/5 text-slate-300 hover:text-white transition-all" data-filter="youtube">
+            YouTube
+          </button>
+          <button class="filter-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-white/5 text-slate-300 hover:text-white transition-all" data-filter="personal">
+            Personal / Instagram
+          </button>
+        </div>
+
+        <!-- Optional 18+ Toggle Switch -->
+        <label for="toggle-mature" class="inline-flex items-center gap-3 px-4 py-2 rounded-xl bg-white/[0.04] border border-white/10 cursor-pointer select-none self-start xl:self-auto hover:border-amber-400/40 transition-colors shrink-0">
+          <div class="relative">
+            <input type="checkbox" id="toggle-mature" checked class="sr-only peer" />
+            <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:bg-amber-500 transition-colors"></div>
+            <div class="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></div>
+          </div>
+          <span class="text-xs sm:text-sm font-medium text-slate-200">
+            Show Optional 18+ Page <span class="text-amber-400">(Dark Cine)</span>
+          </span>
+        </label>
+      </div>
+
+      <!-- Responsive Grid of 10 Page & Channel Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="pages-grid">
+        <!-- 1. RSM Talks -->
+        <article class="page-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-categories="cinema">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30">
+                Cinema &amp; Reviews
+              </span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-600/20 text-blue-300 border border-blue-500/30">
+                <i data-lucide="facebook" class="w-3 h-3"></i> Facebook
+              </span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">RSM Talks</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              Worldwide &amp; Hollywood cinema news, reviews, and movie stories in Sinhala.
+            </p>
+          </div>
+          <div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 mb-4">
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-400 flex items-center gap-1.5"><i data-lucide="facebook" class="w-3.5 h-3.5 text-blue-400"></i> Facebook</span>
+                <span class="font-display font-bold text-white">58K followers</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a href="https://www.facebook.com/share/1HTQP16BYu/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-blue-600/20 text-blue-200 border border-blue-500/40 hover:bg-blue-600/35 hover:text-white transition-all">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Facebook Page
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Sin Facts -->
+        <article class="page-card glass-card glass-card-gold rounded-2xl p-6 flex flex-col justify-between" data-categories="facts">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                Facts &amp; Knowledge
+              </span>
+              <div class="flex items-center gap-1.5">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-600/20 text-blue-300 border border-blue-500/30">FB</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/10 text-white border border-white/20">TT</span>
+              </div>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Sin Facts</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              Amazing facts, secrets, and unknown world information in Sinhala.
+            </p>
+          </div>
+          <div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 mb-4 space-y-2 text-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400 flex items-center gap-1.5"><i data-lucide="facebook" class="w-3.5 h-3.5 text-blue-400"></i> Facebook</span>
+                <span class="font-display font-bold text-white">18K followers</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400 flex items-center gap-1.5"><i data-lucide="music-2" class="w-3.5 h-3.5 text-sky-400"></i> @sinfacts</span>
+                <span class="font-display font-bold text-amber-300">15.1K / 315.6K likes</span>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <a href="https://www.facebook.com/share/1CXrRuck6L/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-blue-600/20 text-blue-200 border border-blue-500/40 hover:bg-blue-600/35 hover:text-white transition-all">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Facebook
+              </a>
+              <a href="https://www.tiktok.com/@sinfacts" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-sky-500/15 text-sky-200 border border-sky-400/40 hover:bg-sky-500/30 hover:text-white transition-all">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> TikTok
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. IQ Sinhala (IQ සිංහල) -->
+        <article class="page-card glass-card glass-card-gold rounded-2xl p-6 flex flex-col justify-between" data-categories="facts youtube">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                Facts &amp; Knowledge
+              </span>
+              <div class="flex items-center gap-1.5">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-600/20 text-blue-300 border border-blue-500/30">FB</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/10 text-white border border-white/20">TT</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-red-600/20 text-red-300 border border-red-500/30">YT</span>
+              </div>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">IQ Sinhala <span class="text-sky-300 text-base font-medium">(IQ සිංහල)</span></h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              Amazing facts, mysteries, and real stories in a storytelling style in Sinhala.
+            </p>
+          </div>
+          <div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 mb-4 space-y-2 text-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400 flex items-center gap-1.5"><i data-lucide="facebook" class="w-3.5 h-3.5 text-blue-400"></i> Facebook</span>
+                <span class="font-display font-bold text-white">18K followers</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400 flex items-center gap-1.5"><i data-lucide="music-2" class="w-3.5 h-3.5 text-sky-400"></i> @iqsinhala</span>
+                <span class="font-display font-bold text-amber-300">13.8K / 686.2K likes</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400 flex items-center gap-1.5"><i data-lucide="youtube" class="w-3.5 h-3.5 text-red-400"></i> @I.QSinhala</span>
+                <span class="font-display font-bold text-red-300">11.1K subscribers</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a href="https://www.facebook.com/share/18jSNAxmRj/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-blue-600/20 text-blue-200 border border-blue-500/40 hover:bg-blue-600/35 hover:text-white transition-all">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> FB
+              </a>
+              <a href="https://www.tiktok.com/@iqsinhala" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-sky-500/15 text-sky-200 border border-sky-400/40 hover:bg-sky-500/30 hover:text-white transition-all">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> TikTok
+              </a>
+              <a href="https://www.youtube.com/@I.QSinhala" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-red-600/20 text-red-200 border border-red-500/40 hover:bg-red-600/35 hover:text-white transition-all">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> YT
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Dark Cine (Cine Dark) — Optional 18+ -->
+        <article id="card-dark-cine" class="page-card glass-card rounded-2xl p-6 flex flex-col justify-between border-rose-500/25" data-categories="cinema" data-mature="true">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30">
+                  Cinema &amp; Reviews
+                </span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                  18+ Optional
+                </span>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-600/20 text-blue-300 border border-blue-500/30 shrink-0">
+                <i data-lucide="facebook" class="w-3 h-3"></i> FB
+              </span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Dark Cine (Cine Dark)</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              18+ / Mature world cinema reviews &amp; insights in Sinhala.
+            </p>
+          </div>
+          <div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 mb-4">
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-400 flex items-center gap-1.5"><i data-lucide="facebook" class="w-3.5 h-3.5 text-blue-400"></i> Facebook</span>
+                <span class="font-display font-bold text-white">18K followers</span>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <a href="https://www.facebook.com/share/1AQmPSUEUV/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-blue-600/20 text-blue-200 border border-blue-500/40 hover:bg-blue-600/35 hover:text-white transition-all">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Facebook Page
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. SVO - Sinhala Voice Over -->
+        <article class="page-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-categories="cinema">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30">
+                Cinema &amp; Reviews
+              </span>
+              <div class="flex items-center gap-1.5">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-600/20 text-blue-300 border border-blue-500/30">FB</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/10 text-white border border-white/20">TT</span>
+              </div>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">SVO - Sinhala Voice Over</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              Sinhala movie explanations, recaps, and voiceover content.
+            </p>
+          </div>
+          <div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 mb-4 space-y-2 text-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400 flex items-center gap-1.5"><i data-lucide="facebook" class="w-3.5 h-3.5 text-blue-400"></i> FB / Social</span>
+                <span class="font-display font-bold text-white">6K followers</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400 flex items-center gap-1.5"><i data-lucide="music-2" class="w-3.5 h-3.5 text-sky-400"></i> @sinhalavoiceovar</span>
+                <span class="font-display font-bold text-amber-300">11.1K / 251.8K likes</span>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <a href="https://www.facebook.com/share/18pmUa3gWR/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-blue-600/20 text-blue-200 border border-blue-500/40 hover:bg-blue-600/35 hover:text-white transition-all">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Facebook
+              </a>
+              <a href="https://www.tiktok.com/@sinhalavoiceovar" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-sky-500/15 text-sky-200 border border-sky-400/40 hover:bg-sky-500/30 hover:text-white transition-all">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> TikTok
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Sathwa Wanshaya -->
+        <article class="page-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-categories="nature">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                Nature
+              </span>
+              <div class="flex items-center gap-1.5">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-600/20 text-blue-300 border border-blue-500/30">FB</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/10 text-white border border-white/20">TT</span>
+              </div>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Sathwa Wanshaya</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              Secrets and amazing facts about nature and the animal kingdom in Sinhala.
+            </p>
+          </div>
+          <div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 mb-4 space-y-2 text-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400 flex items-center gap-1.5"><i data-lucide="facebook" class="w-3.5 h-3.5 text-blue-400"></i> Facebook</span>
+                <span class="font-display font-bold text-white">7.7K followers</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400 flex items-center gap-1.5"><i data-lucide="music-2" class="w-3.5 h-3.5 text-emerald-400"></i> @sathwawanshaya</span>
+                <span class="font-display font-bold text-amber-300">2,959 / 68K likes</span>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <a href="https://www.facebook.com/share/1Fm3UReyri/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-blue-600/20 text-blue-200 border border-blue-500/40 hover:bg-blue-600/35 hover:text-white transition-all">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Facebook
+              </a>
+              <a href="https://www.tiktok.com/@sathwawanshaya" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-sky-500/15 text-sky-200 border border-sky-400/40 hover:bg-sky-500/30 hover:text-white transition-all">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> TikTok
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. My Stories -->
+        <article class="page-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-categories="storytelling">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-purple-500/15 text-purple-300 border border-purple-400/30">
+                Storytelling
+              </span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-600/20 text-blue-300 border border-blue-500/30">
+                <i data-lucide="facebook" class="w-3 h-3"></i> Facebook
+              </span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">My Stories</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              Engaging storytelling and narrative short-form content.
+            </p>
+          </div>
+          <div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 mb-4">
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-400 flex items-center gap-1.5"><i data-lucide="facebook" class="w-3.5 h-3.5 text-blue-400"></i> Facebook</span>
+                <span class="font-display font-bold text-white">9K followers</span>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <a href="https://www.facebook.com/share/1JYZUt5ZbB/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-blue-600/20 text-blue-200 border border-blue-500/40 hover:bg-blue-600/35 hover:text-white transition-all">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Facebook Page
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. Mula Idan Hoyamu -->
+        <article class="page-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-categories="facts">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                Facts &amp; Knowledge
+              </span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/10 text-slate-300 border border-white/15">
+                Social
+              </span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Mula Idan Hoyamu</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              Breaking down / decrypting how things are made and work from scratch in Sinhala.
+            </p>
+          </div>
+          <div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 mb-4">
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-400 flex items-center gap-1.5"><i data-lucide="users" class="w-3.5 h-3.5 text-amber-400"></i> Audience</span>
+                <span class="font-display font-bold text-white">5K followers</span>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <span class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-white/5 text-slate-400 border border-white/10">
+                <i data-lucide="compass" class="w-3.5 h-3.5"></i> Sinhala Explainer Brand
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9. Ruslio (YouTube) -->
+        <article class="page-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-categories="youtube storytelling personal">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-red-500/15 text-red-300 border border-red-400/30">
+                YouTube Channel
+              </span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-red-600/20 text-red-300 border border-red-500/30">
+                <i data-lucide="youtube" class="w-3 h-3"></i> YouTube
+              </span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Ruslio</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              Personal channel featuring Shorts, facts, and creator content.
+            </p>
+          </div>
+          <div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 mb-4">
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-400 flex items-center gap-1.5"><i data-lucide="youtube" class="w-3.5 h-3.5 text-red-400"></i> @rusliooo</span>
+                <span class="font-display font-bold text-red-300">1.66K subscribers</span>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <a href="https://www.youtube.com/@rusliooo" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-red-600/20 text-red-200 border border-red-500/40 hover:bg-red-600/35 hover:text-white transition-all">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> YouTube Channel
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10. Instagram (@itz_me_rsm) -->
+        <article class="page-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-categories="personal">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-pink-500/15 text-pink-300 border border-pink-400/30">
+                Personal / Instagram
+              </span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-gradient-to-r from-purple-500/20 to-pink-500/20 text-pink-300 border border-pink-500/30">
+                <i data-lucide="instagram" class="w-3 h-3"></i> Instagram
+              </span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Instagram (@itz_me_rsm)</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              Artist, programmer, web developer, and traveller personal profile.
+            </p>
+          </div>
+          <div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 mb-4">
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-400 flex items-center gap-1.5"><i data-lucide="instagram" class="w-3.5 h-3.5 text-pink-400"></i> @itz_me_rsm</span>
+                <span class="font-display font-bold text-pink-300">8,098 | 46 posts</span>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <a href="https://www.instagram.com/itz_me_rsm?lqvp=MW1weXU3bnVtcmludw==" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-purple-600/25 to-pink-600/25 text-pink-200 border border-pink-500/40 hover:from-purple-600/40 hover:to-pink-600/40 hover:text-white transition-all">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Instagram Profile
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. WORK EXPERIENCE TIMELINE (ALL 6 ROLES) -->
+    <section id="experience" class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-20 md:mb-28 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="inline-block text-xs font-semibold uppercase tracking-widest text-sky-400 mb-2">Career Journey</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Work Experience</h2>
+      </div>
+
+      <div class="relative max-w-4xl mx-auto">
+        <div class="hidden sm:block absolute left-6 top-2 bottom-2 w-[2px] bg-gradient-to-b from-sky-400/60 via-blue-500/40 to-amber-500/30"></div>
+
+        <div class="space-y-6">
+          <!-- Exp 1: Marketing Specialist — Unikey Global -->
+          <div class="relative sm:pl-16 group">
+            <div class="hidden sm:flex absolute left-[15px] top-6 w-6 h-6 rounded-full bg-obsidian border-2 border-sky-400 items-center justify-center group-hover:scale-125 transition-transform shadow-[0_0_12px_rgba(56,189,248,0.5)]">
+              <div class="w-2 h-2 rounded-full bg-sky-400"></div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 sm:p-7 border-sky-400/25">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-white group-hover:text-sky-300 transition-colors">Marketing Specialist</h3>
+                  <p class="text-sky-400 font-medium text-sm">Unikey Global</p>
+                </div>
+                <span class="inline-flex self-start sm:self-auto items-center px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30">
+                  Present
+                </span>
+              </div>
+              <ul class="space-y-2.5 text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-sky-400 shrink-0 mt-1"></i>
+                  <span>Spearhead end-to-end digital marketing strategies, targeted Meta ad campaigns, and high-converting promotional video production to boost student enrollment.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-sky-400 shrink-0 mt-1"></i>
+                  <span>Architect and manage automated comment/DM workflows alongside AI phone voice assistants to streamline inquiries and maximize qualified lead generation.</span>
+                </li>
+              </ul>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-500/10 text-sky-300 border border-sky-400/25">Meta Ads</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-500/10 text-sky-300 border border-sky-400/25">AI Automations</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-500/10 text-sky-300 border border-sky-400/25">DM &amp; Comment Workflows</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-500/10 text-amber-300 border border-amber-400/25">Lead Generation</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-500/10 text-amber-300 border border-amber-400/25">Promotional Video</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exp 2: Founder & Owner — RSM Digital Dynamics -->
+          <div class="relative sm:pl-16 group">
+            <div class="hidden sm:flex absolute left-[15px] top-6 w-6 h-6 rounded-full bg-obsidian border-2 border-amber-400 items-center justify-center group-hover:scale-125 transition-transform shadow-[0_0_12px_rgba(245,158,11,0.5)]">
+              <div class="w-2 h-2 rounded-full bg-amber-400"></div>
+            </div>
+            <div class="glass-card glass-card-gold rounded-2xl p-6 sm:p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-white group-hover:text-amber-300 transition-colors">Founder &amp; Owner</h3>
+                  <p class="text-amber-400 font-medium text-sm">RSM Digital Dynamics (Pvt) Ltd</p>
+                </div>
+                <span class="inline-flex self-start sm:self-auto items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                  Present
+                </span>
+              </div>
+              <ul class="space-y-2 text-slate-300 text-sm sm:text-base leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
+                  <span>Founded and operate an e-commerce retail business alongside a mobile/computer repair center, creating 100+ brand designs and managing client assignments.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Exp 3: Content Creator & Social Influencer -->
+          <div class="relative sm:pl-16 group">
+            <div class="hidden sm:flex absolute left-[15px] top-6 w-6 h-6 rounded-full bg-obsidian border-2 border-sky-400 items-center justify-center group-hover:scale-125 transition-transform">
+              <div class="w-2 h-2 rounded-full bg-sky-400"></div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 sm:p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-white group-hover:text-sky-300 transition-colors">Content Creator &amp; Social Influencer</h3>
+                  <p class="text-sky-400 font-medium text-sm">Social Media (TikTok, YouTube, Meta) &amp; Freelance Boosting</p>
+                </div>
+                <span class="inline-flex self-start sm:self-auto items-center px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30">
+                  Present
+                </span>
+              </div>
+              <ul class="space-y-2 text-slate-300 text-sm sm:text-base leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-sky-400 shrink-0 mt-1"></i>
+                  <span>Built an audience of 203.6K+ followers/subscribers across platforms through engaging short-form videos while executing targeted growth and boosting campaigns for clients.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Exp 4: Regional Manager — AutoLink360 -->
+          <div class="relative sm:pl-16 group">
+            <div class="hidden sm:flex absolute left-[15px] top-6 w-6 h-6 rounded-full bg-obsidian border-2 border-blue-400 items-center justify-center group-hover:scale-125 transition-transform">
+              <div class="w-2 h-2 rounded-full bg-blue-400"></div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 sm:p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-white group-hover:text-blue-300 transition-colors">Regional Manager (RM) - Monaragala District</h3>
+                  <p class="text-blue-400 font-medium text-sm">AutoLink360</p>
+                </div>
+                <span class="inline-flex self-start sm:self-auto items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-slate-300 border border-white/15">
+                  6 Months, 2025
+                </span>
+              </div>
+              <ul class="space-y-2 text-slate-300 text-sm sm:text-base leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-blue-400 shrink-0 mt-1"></i>
+                  <span>Recruited, onboarded, trained, and supervised a team of 25 Business Consultants (BCs) to achieve monthly regional targets.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-blue-400 shrink-0 mt-1"></i>
+                  <span>Expanded local service-provider coverage (vehicle repairs, Auto AC, tyres, towing) and managed partner onboarding, field activities, and monthly reporting.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Exp 5: Marketing Executive — CGLP -->
+          <div class="relative sm:pl-16 group">
+            <div class="hidden sm:flex absolute left-[15px] top-6 w-6 h-6 rounded-full bg-obsidian border-2 border-slate-400 items-center justify-center group-hover:scale-125 transition-transform">
+              <div class="w-2 h-2 rounded-full bg-slate-300"></div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 sm:p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-white group-hover:text-sky-300 transition-colors">Marketing Executive</h3>
+                  <p class="text-slate-300 font-medium text-sm">Ceylon Green Life Plantation (Pvt) Ltd (CGLP)</p>
+                </div>
+                <span class="inline-flex self-start sm:self-auto items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-slate-300 border border-white/15">
+                  1 Year (6 Mos Non-Perm &amp; 6 Mos Perm)
+                </span>
+              </div>
+              <ul class="space-y-2 text-slate-300 text-sm sm:text-base leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0 mt-1"></i>
+                  <span>Executed targeted Facebook advertising and promotional campaigns to drive client acquisition, brand visibility, and monthly sales targets.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Exp 6: Marketing & Operations — APEX AURA, DROPEX & A2Z -->
+          <div class="relative sm:pl-16 group">
+            <div class="hidden sm:flex absolute left-[15px] top-6 w-6 h-6 rounded-full bg-obsidian border-2 border-slate-500 items-center justify-center group-hover:scale-125 transition-transform">
+              <div class="w-2 h-2 rounded-full bg-slate-400"></div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 sm:p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-white group-hover:text-sky-300 transition-colors">Marketing &amp; Operations</h3>
+                  <p class="text-slate-300 font-medium text-sm">APEX AURA, DROPEX &amp; A2Z (Dropshipping &amp; E-Commerce)</p>
+                </div>
+                <span class="inline-flex self-start sm:self-auto items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-slate-400 border border-white/10">
+                  Previous
+                </span>
+              </div>
+              <ul class="space-y-2 text-slate-300 text-sm sm:text-base leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0 mt-1"></i>
+                  <span>Managed an operational team of 3-4 individuals to fulfill 100+ client orders and oversee campaign execution.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SKILLS & LANGUAGES SECTION -->
+    <section id="skills" class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-20 md:mb-28 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block text-xs font-semibold uppercase tracking-widest text-amber-400 mb-2">Core Capabilities</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Skills &amp; Languages</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <!-- Creative & Design -->
+        <div class="glass-card glass-card-gold rounded-2xl p-7 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/10 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-5">
+            <i data-lucide="pen-tool" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white mb-4">Creative &amp; Design</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-slate-200">Graphic Design</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-slate-200">Video Editing</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-slate-200">Banner Creation</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-slate-200">Brand Design</span>
+            <span class="px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/35 text-sm text-amber-200 font-medium">Portrait Pencil Sketching</span>
+            <span class="px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/35 text-sm text-amber-200 font-medium">Realistic Hand-Drawn Art</span>
+          </div>
+        </div>
+
+        <!-- Digital Marketing -->
+        <div class="glass-card rounded-2xl p-7 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500/20 to-blue-500/10 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-5">
+            <i data-lucide="megaphone" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white mb-4">Digital Marketing</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-slate-200">Social Media Ads</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-slate-200">Meta Ads &amp; Boosting</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-slate-200">Content Marketing</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-slate-200">Dropshipping</span>
+          </div>
+        </div>
+
+        <!-- Tech, Automation & Leadership -->
+        <div class="glass-card rounded-2xl p-7 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500/20 to-indigo-500/10 border border-blue-400/30 flex items-center justify-center text-blue-400 mb-5">
+            <i data-lucide="cpu" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white mb-4">Tech, Automation &amp; Leadership</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-slate-200">Regional Team Leadership</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-slate-200">AI Voice &amp; DM Automation</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-slate-200">Python Essentials</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-slate-200">Web Development</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Languages Pills -->
+      <div class="glass-card rounded-2xl p-6 text-center">
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-4 flex items-center justify-center gap-2">
+          <i data-lucide="languages" class="w-4 h-4"></i>
+          Languages
+        </h3>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm">
+            <span class="font-semibold text-white">Sinhala</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30">Native</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm">
+            <span class="font-semibold text-white">Tamil</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/30">Fluent</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm">
+            <span class="font-semibold text-white">English</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">Professional</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm">
+            <span class="font-semibold text-white">Hindi</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-slate-500/20 text-slate-300 border border-slate-500/30">Basic</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EDUCATION SECTION -->
+    <section id="education" class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-20 md:mb-24 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block text-xs font-semibold uppercase tracking-widest text-sky-400 mb-2">Academic Background</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Education</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="p-2.5 rounded-xl bg-sky-500/10 text-sky-400"><i data-lucide="graduation-cap" class="w-5 h-5"></i></div>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">Pending</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-1">Bachelor of Information Technology (BIT)</h3>
+          <p class="text-sm text-slate-400">1st Year Reading (Pending)</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400"><i data-lucide="check-circle-2" class="w-5 h-5"></i></div>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Completed</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-1">Diploma in IT</h3>
+          <p class="text-sm text-slate-400">Completed</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="p-2.5 rounded-xl bg-blue-500/10 text-blue-400"><i data-lucide="book-open" class="w-5 h-5"></i></div>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/30">Reading</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-1">Diploma in Islamic Psychology</h3>
+          <p class="text-sm text-slate-400">Pending / Reading</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 lg:col-span-2">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400"><i data-lucide="school" class="w-5 h-5"></i></div>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Passed (3 S)</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-1">G.C.E. A/L Studies (2026)</h3>
+          <p class="text-sm text-slate-400">Mo/Medagama National School, Engineering Tech Stream — 3 Simple Passes (3 S)</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400"><i data-lucide="award" class="w-5 h-5"></i></div>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Passed</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-1">G.C.E. Ordinary Level (O/L)</h3>
+          <p class="text-sm text-slate-400">English Medium (Passed)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. KEY CERTIFICATIONS (INTERACTIVE FILTER TABS) -->
+    <section id="certifications" class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-20 md:mb-28 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="inline-block text-xs font-semibold uppercase tracking-widest text-amber-400 mb-2">Verified Credentials</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-3">Key Certifications</h2>
+        <p class="text-slate-400 text-sm">Filter by category to explore 50+ technical, cybersecurity, AI, marketing, environment, and safety credentials.</p>
+      </div>
+
+      <!-- Cert Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10" id="cert-filters">
+        <button class="cert-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-white/5 text-slate-300 hover:text-white transition-all" data-filter="all">
+          All
+        </button>
+        <button class="cert-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-white/5 text-slate-300 hover:text-white transition-all" data-filter="tech-ai">
+          Tech &amp; AI
+        </button>
+        <button class="cert-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-white/5 text-slate-300 hover:text-white transition-all" data-filter="marketing-ux">
+          Marketing &amp; UX
+        </button>
+        <button class="cert-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-white/5 text-slate-300 hover:text-white transition-all" data-filter="environment-safety">
+          Environment &amp; Safety
+        </button>
+        <button class="cert-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-white/5 text-slate-300 hover:text-white transition-all" data-filter="other">
+          Other
+        </button>
+      </div>
+
+      <!-- Certifications Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="cert-grid">
+        <div class="cert-card glass-card rounded-2xl p-6" data-category="tech-ai">
+          <div class="flex items-center gap-2 text-sky-400 font-display font-bold text-sm uppercase tracking-wider mb-3">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            Cisco
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed">Cybersecurity, Ethical Hacker, Cyber Threat Management, Hardware, AI, IoT, Python Essentials 1 &amp; 2.</p>
+        </div>
+
+        <div class="cert-card glass-card rounded-2xl p-6" data-category="tech-ai">
+          <div class="flex items-center gap-2 text-blue-400 font-display font-bold text-sm uppercase tracking-wider mb-3">
+            <i data-lucide="brain-circuit" class="w-4 h-4"></i>
+            SLIIT
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed">AI/ML Engineer (Stage 1 &amp; Stage 2).</p>
+        </div>
+
+        <div class="cert-card glass-card glass-card-gold rounded-2xl p-6" data-category="marketing-ux">
+          <div class="flex items-center gap-2 text-amber-400 font-display font-bold text-sm uppercase tracking-wider mb-3">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+            Coursera
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed">Google Digital Marketing and E-Commerce (All 7 Courses), Google UX Design.</p>
+        </div>
+
+        <div class="cert-card glass-card rounded-2xl p-6" data-category="tech-ai other">
+          <div class="flex items-center gap-2 text-sky-400 font-display font-bold text-sm uppercase tracking-wider mb-3">
+            <i data-lucide="code-2" class="w-4 h-4"></i>
+            University of Moratuwa
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed">Web Design for Beginners, Full Stack Development, Foundation for Project Management.</p>
+        </div>
+
+        <div class="cert-card glass-card glass-card-gold rounded-2xl p-6" data-category="marketing-ux tech-ai">
+          <div class="flex items-center gap-2 text-amber-400 font-display font-bold text-sm uppercase tracking-wider mb-3">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+            Simplilearn
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed">Video Creation with Google Vids, Power BI for Beginners, Introduction to Data Analytics.</p>
+        </div>
+
+        <div class="cert-card glass-card rounded-2xl p-6" data-category="environment-safety">
+          <div class="flex items-center gap-2 text-emerald-400 font-display font-bold text-sm uppercase tracking-wider mb-3">
+            <i data-lucide="leaf" class="w-4 h-4"></i>
+            UNECE
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed">Green Economy, Monitoring Air Pollution, International Climate Negotiations, Carbon Taxation.</p>
+        </div>
+
+        <div class="cert-card glass-card rounded-2xl p-6" data-category="environment-safety other">
+          <div class="flex items-center gap-2 text-emerald-400 font-display font-bold text-sm uppercase tracking-wider mb-3">
+            <i data-lucide="shield" class="w-4 h-4"></i>
+            Alison &amp; OPSWAT
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed">Critical Infrastructure Protection, Caregiving, Safety for Children and Vulnerable Adults.</p>
+        </div>
+
+        <div class="cert-card glass-card rounded-2xl p-6" data-category="tech-ai other">
+          <div class="flex items-center gap-2 text-blue-400 font-display font-bold text-sm uppercase tracking-wider mb-3">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            Udemy
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed">Cybersecurity, Networking, Web Design &amp; Development (50+ Certificates).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT SECTION -->
+    <section id="contact" class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-20 reveal">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <!-- Direct Contact Cards -->
+          <div class="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-semibold uppercase tracking-widest text-sky-400 mb-2">Get In Touch</span>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">Let's Build Something <span class="text-gradient">Extraordinary</span></h2>
+              <p class="text-slate-400 text-sm sm:text-base mb-8">
+                Available for brand sponsorships, digital marketing campaigns, AI automation workflows, creative design, and custom portrait pencil sketches.
+              </p>
+
+              <div class="space-y-3.5">
+                <!-- Phone -->
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="p-2 rounded-lg bg-sky-500/10 text-sky-400 shrink-0"><i data-lucide="phone" class="w-4 h-4"></i></div>
+                    <div class="min-w-0">
+                      <p class="text-[11px] uppercase tracking-wider text-slate-400">Phone</p>
+                      <a href="tel:+94775707245" class="text-sm text-white font-medium hover:text-sky-300 transition-colors">+94 77 570 7245</a>
+                    </div>
+                  </div>
+                  <button onclick="copyText('+94 77 570 7245', 'Phone number copied!')" title="Copy Phone" class="p-2 rounded-lg hover:bg-white/10 text-slate-400 hover:text-sky-300 transition-colors shrink-0">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <!-- Email -->
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="p-2 rounded-lg bg-amber-500/10 text-amber-400 shrink-0"><i data-lucide="mail" class="w-4 h-4"></i></div>
+                    <div class="min-w-0">
+                      <p class="text-[11px] uppercase tracking-wider text-slate-400">Email</p>
+                      <a href="mailto:Muhzeenrs@gmail.com" class="text-sm text-white font-medium hover:text-amber-300 transition-colors truncate block">Muhzeenrs@gmail.com</a>
+                    </div>
+                  </div>
+                  <button onclick="copyText('Muhzeenrs@gmail.com', 'Email address copied!')" title="Copy Email" class="p-2 rounded-lg hover:bg-white/10 text-slate-400 hover:text-amber-300 transition-colors shrink-0">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <!-- Location -->
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="p-2 rounded-lg bg-blue-500/10 text-blue-400 shrink-0"><i data-lucide="map-pin" class="w-4 h-4"></i></div>
+                    <div class="min-w-0">
+                      <p class="text-[11px] uppercase tracking-wider text-slate-400">Location</p>
+                      <p class="text-sm text-slate-200 font-medium">No 77, Kotabowa, Nannapurawa, Medagama, Bibile, Sri Lanka</p>
+                    </div>
+                  </div>
+                  <button onclick="copyText('No 77, Kotabowa, Nannapurawa, Medagama, Bibile, Sri Lanka', 'Location copied!')" title="Copy Location" class="p-2 rounded-lg hover:bg-white/10 text-slate-400 hover:text-blue-300 transition-colors shrink-0">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <!-- LinkedIn -->
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="p-2 rounded-lg bg-sky-500/10 text-sky-400 shrink-0"><i data-lucide="linkedin" class="w-4 h-4"></i></div>
+                    <div class="min-w-0">
+                      <p class="text-[11px] uppercase tracking-wider text-slate-400">LinkedIn</p>
+                      <a href="#" data-linkedin-link target="_blank" rel="noopener noreferrer" class="text-sm text-white font-medium hover:text-sky-300 transition-colors">in/rusly-muhseen</a>
+                    </div>
+                  </div>
+                  <button onclick="copyLinkedIn()" title="Copy LinkedIn URL" class="p-2 rounded-lg hover:bg-white/10 text-slate-400 hover:text-sky-300 transition-colors shrink-0">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <!-- Instagram -->
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="p-2 rounded-lg bg-pink-500/10 text-pink-400 shrink-0"><i data-lucide="instagram" class="w-4 h-4"></i></div>
+                    <div>
+                      <p class="text-[11px] uppercase tracking-wider text-slate-400">Instagram</p>
+                      <a href="https://www.instagram.com/itz_me_rsm?lqvp=MW1weXU3bnVtcmludw==" target="_blank" rel="noopener noreferrer" class="text-sm text-white font-medium hover:text-pink-300 transition-colors">@itz_me_rsm</a>
+                    </div>
+                  </div>
+                  <button onclick="copyText('@itz_me_rsm', 'Instagram handle copied!')" title="Copy Handle" class="p-2 rounded-lg hover:bg-white/10 text-slate-400 hover:text-pink-300 transition-colors shrink-0">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="p-6 sm:p-8 rounded-2xl bg-obsidian/70 border border-white/10 space-y-5">
+              <h3 class="font-display text-xl font-bold text-white mb-1">Send a Quick Message</h3>
+              <p class="text-xs text-slate-400 mb-4">Submits a pre-filled email draft directly to Muhzeenrs@gmail.com.</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="sender-name" class="block text-xs font-medium text-slate-300 mb-1.5">Your Name</label>
+                  <input type="text" id="sender-name" required placeholder="e.g., Kasun Perera"
+                    class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors" />
+                </div>
+                <div>
+                  <label for="sender-email" class="block text-xs font-medium text-slate-300 mb-1.5">Your Email</label>
+                  <input type="email" id="sender-email" required placeholder="e.g., kasun@example.com"
+                    class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label for="sender-message" class="block text-xs font-medium text-slate-300 mb-1.5">Message</label>
+                <textarea id="sender-message" rows="5" required placeholder="Tell me about your campaign, collaboration, portrait sketch, or project idea..."
+                  class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-obsidian bg-gradient-to-r from-sky-400 via-sky-300 to-amber-400 hover:from-sky-300 hover:to-amber-300 shadow-lg shadow-sky-500/20 transition-all hover:-translate-y-0.5">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                Send Message via Email
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-midnight/60 py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <p class="text-sm text-slate-400">© 2026 Rusly Muhseen. All rights reserved.</p>
+
+      <!-- Footer Social Icons Bar -->
+      <div class="flex items-center gap-3">
+        <a href="#" data-linkedin-link target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-2 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-sky-400 hover:border-sky-400/40 transition-colors">
+          <i data-lucide="linkedin" class="w-4 h-4"></i>
+        </a>
+        <a href="https://www.instagram.com/itz_me_rsm?lqvp=MW1weXU3bnVtcmludw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="p-2 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-pink-400 hover:border-pink-400/40 transition-colors">
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+        </a>
+        <a href="https://www.youtube.com/@I.QSinhala" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="p-2 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-red-400 hover:border-red-400/40 transition-colors">
+          <i data-lucide="youtube" class="w-4 h-4"></i>
+        </a>
+        <a href="tel:+94775707245" aria-label="Phone" class="p-2 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-emerald-400 hover:border-emerald-400/40 transition-colors">
+          <i data-lucide="phone" class="w-4 h-4"></i>
+        </a>
+        <a href="mailto:Muhzeenrs@gmail.com" aria-label="Email" class="p-2 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-amber-400 hover:border-amber-400/40 transition-colors">
+          <i data-lucide="mail" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <a href="#hero" class="text-xs text-slate-400 hover:text-white transition-colors">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-5 py-3.5 rounded-xl bg-midnight border border-sky-400/40 shadow-2xl shadow-sky-500/20 text-white text-sm font-medium">
+    <i data-lucide="check-circle" class="w-4 h-4 text-sky-400"></i>
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Dynamically wire all LinkedIn links
+    const linkedInUrl = "https://" + "www.linkedin" + ".com/in/rusly-muhseen";
+    document.querySelectorAll('[data-linkedin-link]').forEach(link => {
+      link.setAttribute('href', linkedInUrl);
+    });
+
+    function copyLinkedIn() {
+      copyText(linkedInUrl, 'LinkedIn URL copied!');
+    }
+
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Sticky Navbar background on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 30) {
+        navbar.classList.add('bg-obsidian/85', 'backdrop-blur-xl', 'border-white/10', 'shadow-lg');
+        navbar.classList.remove('border-transparent');
+      } else {
+        navbar.classList.remove('bg-obsidian/85', 'backdrop-blur-xl', 'border-white/10', 'shadow-lg');
+        navbar.classList.add('border-transparent');
+      }
+    });
+
+    // Mobile Hamburger Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const openIcon = document.getElementById('menu-icon-open');
+    const closeIcon = document.getElementById('menu-icon-close');
+
+    function toggleMenu() {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden', !isHidden);
+      closeIcon.classList.toggle('hidden', isHidden);
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMenu);
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) toggleMenu();
+      });
+    });
+
+    // Scroll Reveal Observer
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Animated Stat Counters (Supports decimals like 203.6 and 1.32)
+    let countersStarted = false;
+    const statsSection = document.getElementById('stats');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !countersStarted) {
+          countersStarted = true;
+          document.querySelectorAll('.counter').forEach(counter => {
+            const target = parseFloat(counter.getAttribute('data-target'));
+            const decimals = parseInt(counter.getAttribute('data-decimals') || '0', 10);
+            const duration = 1600;
+            const startTime = performance.now();
+
+            function updateCounter(now) {
+              const elapsed = now - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const currentVal = eased * target;
+              counter.textContent = decimals > 0 ? currentVal.toFixed(decimals) : Math.floor(currentVal);
+              if (progress < 1) {
+                requestAnimationFrame(updateCounter);
+              } else {
+                counter.textContent = decimals > 0 ? target.toFixed(decimals) : target;
+              }
+            }
+            requestAnimationFrame(updateCounter);
+          });
+        }
+      });
+    }, { threshold: 0.25 });
+
+    counterObserver.observe(statsSection);
+
+    // Pages & Channels Filter Tabs + Optional 18+ Toggle
+    const pageFilterButtons = document.querySelectorAll('#page-filters .filter-tab');
+    const pageCards = document.querySelectorAll('#pages-grid .page-card');
+    const toggleMature = document.getElementById('toggle-mature');
+    const allPagesCountEl = document.getElementById('all-pages-count');
+    let currentPageFilter = 'all';
+
+    function updatePagesVisibility() {
+      const showMature = toggleMature.checked;
+      allPagesCountEl.textContent = showMature ? '10' : '9';
+
+      pageCards.forEach(card => {
+        const categories = (card.getAttribute('data-categories') || '').split(' ');
+        const isMature = card.getAttribute('data-mature') === 'true';
+
+        const matchesCategory = currentPageFilter === 'all' || categories.includes(currentPageFilter);
+        const matchesMature = !isMature || showMature;
+
+        if (matchesCategory && matchesMature) {
+          card.classList.remove('hidden-card');
+        } else {
+          card.classList.add('hidden-card');
+        }
+      });
+    }
+
+    pageFilterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        pageFilterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentPageFilter = btn.getAttribute('data-filter');
+        updatePagesVisibility();
+      });
+    });
+
+    toggleMature.addEventListener('change', () => {
+      updatePagesVisibility();
+      showToast(toggleMature.checked ? 'Showing Dark Cine (18+ Optional)' : 'Dark Cine hidden for corporate viewing');
+    });
+
+    // Certifications Filter Tabs
+    const certButtons = document.querySelectorAll('#cert-filters .cert-tab');
+    const certCards = document.querySelectorAll('#cert-grid .cert-card');
+
+    certButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        certButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        certCards.forEach(card => {
+          const categories = (card.getAttribute('data-category') || '').split(' ');
+          if (filter === 'all' || categories.includes(filter)) {
+            card.classList.remove('hidden-card');
+          } else {
+            card.classList.add('hidden-card');
+          }
+        });
+      });
+    });
+
+    // Toast Helper
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      toastMessage.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Copy to Clipboard (using execCommand for iFrame compatibility)
+    function copyText(text, successMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Contact Form Submission (mailto draft + toast)
+    const contactForm = document.getElementById('contact-form');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const message = document.getElementById('sender-message').value.trim();
+
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+      const mailtoLink = `mailto:Muhzeenrs@gmail.com?subject=${subject}&body=${body}`;
+
+      showToast('Opening your email draft...');
+      setTimeout(() => {
+        window.location.href = mailtoLink;
+      }, 450);
+    });
+  </script>
+</body>
+</html>
